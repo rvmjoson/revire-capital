@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Revire Capital</title>
+<meta name="claude:search" content="Revire Capital is a refined research library website for weekly investment commentary, annual outlooks and independent equity research on Philippine capital markets. Deep navy design with gold hairlines, a Cinzel wordmark, a latest-release card and a ledger-style list of reports that can be filtered and searched.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;500&display=swap">
+<style>
+/* THEME: change colors here */
+:root{--bg:#081b34;--panel:#0e2748;--line:#22457a;--ink:#f3f1ea;--mute:#9fb3cf;--gold:#d1a935;
+--serif:'Cinzel','Trajan Pro','Times New Roman',serif;--disp:'Cormorant Garamond',Georgia,serif;--text:'Inter',system-ui,sans-serif;
+color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px);background:var(--bg)}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);font:15px/1.65 var(--text);background:radial-gradient(900px 420px at 80% -8%,#17407566,transparent),var(--bg);min-height:100vh}
+.wrap{max-width:920px;margin:0 auto;padding:0 22px}
+.mast{padding:46px 0 26px;position:relative}
+.mast:after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:linear-gradient(90deg,var(--gold),#d1a93500 80%)}
+.top{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap}
+.logo{font-family:var(--serif);font-weight:700;letter-spacing:.02em;font-size:38px;line-height:1;white-space:nowrap}
+.logo b{font-size:1.35em}.logo i{font-style:normal}.logo .gap{display:inline-block;width:.35em}
+.tag{margin:14px 0 0;color:var(--gold);font-size:11px;letter-spacing:.3em;text-transform:uppercase}
+nav{display:flex;gap:22px;font-size:12px;letter-spacing:.12em;text-transform:uppercase}
+nav a{color:var(--mute);text-decoration:none;cursor:pointer;padding-bottom:3px;border-bottom:1px solid transparent}nav a:hover{color:var(--ink);border-color:var(--gold)}
+.stats{display:flex;gap:44px;flex-wrap:wrap;padding:30px 0 6px}
+.stats div{font:500 44px/1 var(--disp);color:var(--gold)}
+.stats span{display:block;font:11px var(--text);letter-spacing:.16em;text-transform:uppercase;color:var(--mute);margin-top:8px}
+.intro:empty,.stats:empty{display:none}.intro .lead{font:italic 500 clamp(24px,4vw,34px)/1.25 var(--disp);margin:0 0 28px;max-width:720px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.step{padding:18px 20px 18px 0}.step+.step{padding-left:24px;border-left:1px solid var(--line)}
+.step b{display:block;font:500 28px/1 var(--disp);color:var(--gold)}.step span{display:block;font:500 11px var(--text);letter-spacing:.18em;text-transform:uppercase;margin-top:8px}.step em{font-style:normal;font-size:13px;color:var(--mute)}
+#aboutS{margin-top:56px;padding-top:42px;border-top:1px solid var(--line)}
+.dh{margin:0 0 10px;font:500 11px var(--text);letter-spacing:.22em;text-transform:uppercase;color:var(--gold)}
+.fine{margin:0 0 16px;max-width:720px;line-height:1.7;font:italic 15px/1.7 var(--disp)}
+.latest{margin:28px 0 8px;padding:34px 34px 30px;background:linear-gradient(135deg,#143a6b,var(--panel));border:1px solid var(--line);border-top:2px solid var(--gold);display:block;color:inherit;text-decoration:none}
+.lab{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold)}
+.latest h2{font:600 clamp(28px,5vw,40px)/1.15 var(--disp);margin:10px 0 10px}
+.latest p{margin:0 0 20px;color:var(--mute);max-width:620px}
+.btn{display:inline-block;border:1px solid var(--gold);color:var(--gold);padding:9px 20px;font-size:12px;letter-spacing:.14em;text-transform:uppercase}
+.latest:hover .btn{background:var(--gold);color:var(--bg)}
+.bar{display:flex;gap:26px;align-items:center;flex-wrap:wrap;margin:34px 0 4px;border-bottom:1px solid var(--line)}
+.tab{background:none;border:0;border-bottom:2px solid transparent;margin-bottom:-1px;padding:10px 0;color:var(--mute);font:12px var(--text);letter-spacing:.14em;text-transform:uppercase;cursor:pointer}
+.tab:hover{color:var(--ink)}.tab.on{color:var(--gold);border-color:var(--gold)}
+#q{margin-left:auto;background:none;border:0;border-bottom:1px solid var(--line);color:var(--ink);padding:8px 2px;font:13px var(--text);min-width:150px;outline:0}
+#q:focus{border-color:var(--gold)}#q::placeholder{color:var(--mute)}
+.row{display:grid;grid-template-columns:104px 150px 1fr 24px;gap:18px;padding:22px 10px;border-bottom:1px solid var(--line);color:inherit;text-decoration:none;align-items:baseline;transition:background .2s}
+a.row:hover{background:#0e274866;box-shadow:inset 2px 0 var(--gold)}
+.d{font-size:12px;color:var(--mute);letter-spacing:.06em}.s{font-size:11px;color:var(--gold);letter-spacing:.16em;text-transform:uppercase}
+.row h3{margin:0;font:600 24px/1.2 var(--disp)}.row p{margin:4px 0 0;font-size:14px;color:var(--mute)}
+.ar{color:var(--gold);transition:transform .2s}a.row:hover .ar{transform:translateX(5px)}
+.row.soon{opacity:.55}.row.soon .ar{display:none}
+.empty{color:var(--mute);padding:26px 0}
+.sec{display:grid;grid-template-columns:150px 1fr;gap:18px;padding:34px 0 0}
+.sec h4{margin:0;font:500 11px var(--text);letter-spacing:.22em;text-transform:uppercase;color:var(--gold)}
+.sec p{margin:0;color:var(--mute);font-size:14px;max-width:640px}.sec a{color:var(--ink);margin-right:20px;border-bottom:1px solid var(--gold);text-decoration:none}
+footer{margin-top:44px;padding:24px 0 34px;border-top:1px solid var(--line);font-size:12px;color:var(--mute);letter-spacing:.06em}
+@media(max-width:680px){.row{grid-template-columns:1fr;gap:4px}.ar{display:none}.sec{grid-template-columns:1fr;gap:8px}#q{margin-left:0;width:100%}.latest{padding:26px 22px}.steps{grid-template-columns:1fr}.step+.step{padding-left:0;border-left:0;border-top:1px solid var(--line)}.stats{gap:30px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="mast"><div class="top"><div><div class="logo" id="logo"></div><p class="tag" id="tag"></p></div><nav id="nav"></nav></div></header>
+<div class="stats" id="stats"></div>
+<div class="intro" id="intro"></div>
+<div id="latest"></div>
+<div class="bar" id="chips"></div>
+<div id="list"></div>
+<div class="sec" id="aboutS" style="display:none"><h4>About</h4><p id="about"></p></div>
+<div class="sec" id="contactS" style="display:none"><h4>Contact</h4><p id="contact"></p></div>
+
+<footer id="foot"></footer>
+</div>
+<script>
+/* ============ EDIT ONLY THIS BLOCK ============ */
+const SITE = {
+  name: ["Revire", "Capital"],
+  tagline: "Weekly Investment Commentary",   // "" hides it
+  about: "Revire Capital is a mock investment management project that brings equity research and portfolio thinking together. Each report turns the available data into a clear view and then into a practical investment implication. The focus is on global markets, with a primary emphasis on the Philippines and the United States.",
+  contact: { Email: "", LinkedIn: "" },     // e.g. LinkedIn: "https://linkedin.com/in/you"; empty ones are hidden
+  disclaimer: "The content on this website is my own independent work, produced on my own initiative and shared for general information only. It is not affiliated with or endorsed by any employer, school, or institution. Nothing here constitutes investment advice, a recommendation, or an offer to buy or sell any security, and readers should do their own research or consult a licensed professional before making any investment decision. Any forecasts shown are not guarantees of future results.",
+  showSearch: true,
+  showStats: false,                         // set true to show the stats strip
+  showLatest: true                          // big card for the newest report
+  ,intro: ""   // "" hides it
+  ,framework: []  // [] hides it
+};
+const SERIES = ["Weekly Commentary", "Outlook", "Independent Research", "Portfolio"];
+// url = link/PDF path. soon:true = "coming soon". pin:true = stays on top of the list.
+const REPORTS = [
+  {title:"2027 Market Outlook", series:"Outlook", date:"2027-01-05", summary:"Macro, rates and equity themes for the year ahead, with the buy-side stance.", url:"", soon:true, pin:true},
+  {title:"Weekly Commentary: Sample Issue", series:"Weekly Commentary", date:"2026-12-20", summary:"Macro, industry and equity news of the week, followed by the investment implication.", url:"#"},
+  {title:"2026 Market Outlook", series:"Outlook", date:"2025-12-15", summary:"Replace with your existing outlook and its link.", url:"#"},
+  {title:"2027 Screen: Company Report 1", series:"Independent Research", date:"2027-02-01", summary:"Screening and thesis for a name expected to do well in 2027.", url:"", soon:true}
+];
+/* ============ END EDIT BLOCK ============ */
+const $=id=>document.getElementById(id);
+const fmt=d=>{const x=new Date(d+'T00:00:00');return isNaN(x)?d:x.toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'})};
+const part=w=>'<b>'+w[0]+'</b><i>'+w.slice(1).toUpperCase()+'</i>';
+$('logo').innerHTML=part(SITE.name[0])+'<span class="gap"></span>'+part(SITE.name[1]);
+document.title=SITE.name.join(' ');
+SITE.tagline?$('tag').textContent=SITE.tagline:$('tag').remove();
+$('foot').textContent='© '+new Date().getFullYear()+' '+SITE.name.join(' ');
+const nav=$('nav'),go=(id,l)=>{nav.insertAdjacentHTML('beforeend','<a data-t="'+id+'">'+l+'</a>');$(id).style.display=''};
+if(SITE.about){$('about').textContent=SITE.about;go('aboutS','About')}
+const cs=Object.entries(SITE.contact).filter(e=>e[1]);
+if(cs.length){$('contact').innerHTML=cs.map(([k,v])=>'<a href="'+v+'" rel="noopener">'+k+'</a>').join('');go('contactS','Contact')}
+if(SITE.disclaimer){$('foot').insertAdjacentHTML('afterbegin','<h4 class="dh">Disclaimer</h4><p class="fine" id="discS"></p>');$('discS').textContent=SITE.disclaimer;nav.insertAdjacentHTML('beforeend','<a data-t="discS">Disclaimer</a>')}
+nav.querySelectorAll('a').forEach(l=>l.onclick=()=>$(l.dataset.t).scrollIntoView({behavior:'smooth'}));
+const pub=REPORTS.filter(r=>!r.soon&&r.url).sort((a,b)=>b.date.localeCompare(a.date));
+if(SITE.showStats)$('stats').innerHTML=[[pub.length,'Reports available'],[REPORTS.length-pub.length,'In the pipeline'],[SERIES.length,'Research series']].map(s=>'<div>'+s[0]+'<span>'+s[1]+'</span></div>').join('');
+const L=pub[0];
+if(SITE.showLatest&&L)$('latest').innerHTML='<a class="latest" href="'+L.url+'" target="_blank" rel="noopener"><div class="lab">Latest release · '+L.series+' · '+fmt(L.date)+'</div><h2>'+L.title+'</h2><p>'+L.summary+'</p><span class="btn">Read the report</span></a>';
+$('intro').innerHTML=(SITE.intro?'<p class="lead"></p>':'')+(SITE.framework.length?'<div class="steps">'+SITE.framework.map(f=>'<div class="step"><b>'+f[0]+'</b><span>'+f[1]+'</span><em>'+f[2]+'</em></div>').join('')+'</div>':'');
+if(SITE.intro)$('intro').querySelector('.lead').textContent=SITE.intro;
+let cur='All',term='';
+function drawChips(){
+ $('chips').innerHTML=['All',...SERIES].map(s=>'<button class="tab'+(s===cur?' on':'')+'" data-s="'+s+'">'+s+'</button>').join('')+(SITE.showSearch?'<input id="q" placeholder="Search reports" value="'+term.replace(/"/g,'&quot;')+'">':'');
+ $('chips').querySelectorAll('.tab').forEach(c=>c.onclick=()=>{cur=c.dataset.s;drawChips();draw()});
+ const q=$('q');if(q){q.oninput=e=>{term=e.target.value;draw()};if(term){q.focus();q.setSelectionRange(term.length,term.length)}}
+}
+function draw(){
+ const t=term.toLowerCase();
+ const rows=REPORTS.filter(r=>(cur==='All'||r.series===cur)&&(r.title+r.summary+r.series).toLowerCase().includes(t))
+  .sort((x,y)=>(y.pin?1:0)-(x.pin?1:0)||(x.soon?1:0)-(y.soon?1:0)||y.date.localeCompare(x.date));
+ $('list').innerHTML=rows.length?rows.map(r=>{
+  const a=r.url&&!r.soon;
+  return '<'+(a?'a href="'+r.url+'" target="_blank" rel="noopener"':'div')+' class="row'+(r.soon?' soon':'')+'">'
+  +'<div class="d">'+(r.soon?'Coming '+fmt(r.date):fmt(r.date))+'</div><div class="s">'+r.series+'</div>'
+  +'<div><h3>'+r.title+'</h3><p>'+r.summary+'</p></div><div class="ar">→</div></'+(a?'a':'div')+'>'}).join(''):'<div class="empty">No reports found.</div>';
+}
+drawChips();draw();
+</script>
+</body>
+</html>
